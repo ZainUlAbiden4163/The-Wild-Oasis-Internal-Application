@@ -1,12 +1,9 @@
 import Heading from "../ui/Heading";
 import Row from "../ui/Row";
 import CabinTable from "../features/cabins/CabinTable";
-import Button from "../ui/Button";
-import { useState } from "react";
-import CreateCabinForm from "../features/cabins/CreateCabinForm";
+import AddCabin from "../features/cabins/Addcabin";
 
 function Cabins() {
-  const [showForm, setShowForm] = useState(false);
   return (
     <>
       <Row type="horizontal">
@@ -15,11 +12,8 @@ function Cabins() {
       </Row>
       <Row>
         <CabinTable />
+        <AddCabin />
       </Row>
-      <Button onClick={() => setShowForm((show) => !show)}>
-        {!showForm ? "Create Cabin" : "Close Form"}
-      </Button>
-      {showForm && <CreateCabinForm />}
     </>
   );
 }
